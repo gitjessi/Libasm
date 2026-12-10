@@ -13,7 +13,8 @@ SRCS = sources/ft_strlen.s \
        sources/ft_strcmp.s \
        sources/ft_write.s \
        sources/ft_read.s \
-       sources/ft_strdup.s
+       sources/ft_strdup.s \
+	   sources/ft_calloc.s
 
 OBJS = $(SRCS:.s=.o)
 
