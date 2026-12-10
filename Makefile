@@ -1,4 +1,6 @@
+
 NAME = libasm.a
+TEST = test
 
 NASM = nasm
 NASMFLAGS = -f elf64
@@ -15,10 +17,13 @@ SRCS = sources/ft_strlen.s \
 
 OBJS = $(SRCS:.s=.o)
 
-all: $(NAME)
+all: $(NAME) $(TEST)
 
 $(NAME): $(OBJS)
 	ar rcs $(NAME) $(OBJS)
+
+$(TEST): main.c libasm.h $(NAME)
+	$(CC) $(CFLAGS) main.c -L. -lasm -o $(TEST)
 
 sources/%.o: sources/%.s
 	$(NASM) $(NASMFLAGS) $< -o $@
@@ -27,7 +32,7 @@ clean:
 	rm -f $(OBJS)
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(TEST)
 
 re: fclean all
 
